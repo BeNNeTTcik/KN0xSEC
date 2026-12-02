@@ -20,11 +20,14 @@
                     },
                     colors: {
                         cyber: {
-                            black: '#0a0a0a',
-                            dark: '#121212',
-                            green: '#00ff41',
-                            darkgreen: '#008f11',
-                            gray: '#333333'
+                            black: '#090C12',
+                            dark: '#0B0F14',
+                            accent: '#FF2E3D',
+                            heading: '#F4F7FA',
+                            copy: '#C9D1DB',
+                            muted: '#8A94A6',
+                            edge: '#713039',
+                            gray: '#303741'
                         }
                     }
                 }
@@ -33,24 +36,24 @@
     </script>
     <style>
         body {
-            background-color: #0a0a0a;
-            color: #00ff41;
+            background-color: #090C12;
+            color: #C9D1DB;
             font-family: 'Fira Code', monospace;
             overflow-x: hidden;
         }
 
-        /* Neon Glow Effects */
+        /* Subtle poster-style glow */
         .neon-text {
-            text-shadow: 0 0 5px #00ff41, 0 0 10px #00ff41, 0 0 20px #008f11;
+            text-shadow: 0 0 18px rgb(255 46 61 / 28%);
         }
         
         .neon-border {
-            box-shadow: 0 0 5px #00ff41, inset 0 0 5px #00ff41;
+            box-shadow: 0 0 12px rgb(255 46 61 / 10%);
         }
 
         .neon-border:hover {
-            box-shadow: 0 0 15px #00ff41, inset 0 0 10px #00ff41;
-            background-color: rgba(0, 255, 65, 0.1);
+            box-shadow: 0 0 18px rgb(255 46 61 / 20%);
+            background-color: rgb(255 46 61 / 8%);
         }
 
         /* Terminal Typing Effect for Hero Subtitle */
@@ -58,7 +61,7 @@
             display: inline-block;
             overflow: hidden;
             white-space: nowrap;
-            border-right: 3px solid #00ff41;
+            border-right: 3px solid #FF2E3D;
             animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;
         }
 
@@ -69,15 +72,16 @@
 
         @keyframes blink-caret {
             from, to { border-color: transparent }
-            50% { border-color: #00ff41; }
+            50% { border-color: #FF2E3D; }
         }
 
         /* Grid Background Pattern */
         .bg-grid {
-            background-size: 40px 40px;
+            background-size: 40px 40px, 40px 40px, auto;
             background-image: 
-                linear-gradient(to right, rgba(0, 255, 65, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
+                linear-gradient(to right, rgb(255 46 61 / 5%) 1px, transparent 1px),
+                linear-gradient(to bottom, rgb(255 46 61 / 5%) 1px, transparent 1px),
+                linear-gradient(135deg, #090C12, #1D0A0A 68%, #190808);
         }
 
         /* Custom Scrollbar */
@@ -85,37 +89,37 @@
             width: 10px;
         }
         ::-webkit-scrollbar-track {
-            background: #0a0a0a; 
+            background: #090C12;
         }
         ::-webkit-scrollbar-thumb {
-            background: #008f11; 
+            background: #713039;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #00ff41; 
+            background: #FF2E3D;
         }
     </style>
 </head>
-<body class="bg-grid relative antialiased selection:bg-cyber-green selection:text-cyber-black">
+<body class="bg-grid relative antialiased selection:bg-cyber-accent selection:text-cyber-black">
 
     <!-- Navbar -->
-    <nav class="fixed w-full z-50 top-0 left-0 border-b border-cyber-darkgreen bg-cyber-black/80 backdrop-blur-md">
+    <nav class="fixed w-full z-50 top-0 left-0 border-b border-cyber-edge bg-cyber-black/80 backdrop-blur-md">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <!-- Logo -->
                 <div class="flex-shrink-0">
-                    <a href="#" class="text-xl font-bold tracking-wider text-white neon-text">
-                        <span class="text-cyber-green">>_</span> 0xSEC
+                    <a href="#" class="text-xl font-bold tracking-wider text-cyber-heading neon-text">
+                        <span class="text-cyber-accent">>_</span> 0xSEC
                     </a>
                 </div>
                 <!-- Desktop Menu -->
                 <div class="hidden md:flex space-x-8">
-                    <a href="#about" class="text-gray-300 hover:text-cyber-green transition duration-300">/o_nas</a>
-                    <a href="#areas" class="text-gray-300 hover:text-cyber-green transition duration-300">/obszary</a>
-                    <a href="#contact" class="text-gray-300 hover:text-cyber-green transition duration-300">/kontakt</a>
+                    <a href="#about" class="text-cyber-copy hover:text-cyber-accent transition duration-300">/o_nas</a>
+                    <a href="#areas" class="text-cyber-copy hover:text-cyber-accent transition duration-300">/obszary</a>
+                    <a href="#contact" class="text-cyber-copy hover:text-cyber-accent transition duration-300">/kontakt</a>
                 </div>
                 <!-- Mobile Menu Button -->
                 <div class="md:hidden flex items-center">
-                    <button id="mobile-menu-btn" class="text-cyber-green hover:text-white focus:outline-none">
+                    <button id="mobile-menu-btn" class="text-cyber-accent hover:text-cyber-heading focus:outline-none">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                         </svg>
@@ -124,11 +128,11 @@
             </div>
         </div>
         <!-- Mobile Menu Panel -->
-        <div id="mobile-menu" class="hidden md:hidden bg-cyber-dark border-b border-cyber-darkgreen">
+        <div id="mobile-menu" class="hidden md:hidden bg-cyber-dark border-b border-cyber-edge">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
-                <a href="#about" class="block px-3 py-2 text-gray-300 hover:text-cyber-green hover:bg-cyber-gray/30 rounded-md">/o_nas</a>
-                <a href="#areas" class="block px-3 py-2 text-gray-300 hover:text-cyber-green hover:bg-cyber-gray/30 rounded-md">/obszary</a>
-                <a href="#contact" class="block px-3 py-2 text-gray-300 hover:text-cyber-green hover:bg-cyber-gray/30 rounded-md">/kontakt</a>
+                <a href="#about" class="block px-3 py-2 text-cyber-copy hover:text-cyber-accent hover:bg-cyber-gray/30 rounded-md">/o_nas</a>
+                <a href="#areas" class="block px-3 py-2 text-cyber-copy hover:text-cyber-accent hover:bg-cyber-gray/30 rounded-md">/obszary</a>
+                <a href="#contact" class="block px-3 py-2 text-cyber-copy hover:text-cyber-accent hover:bg-cyber-gray/30 rounded-md">/kontakt</a>
             </div>
         </div>
     </nav>
@@ -136,30 +140,30 @@
     <!-- Hero Section -->
     <header id="hero" class="min-h-screen flex items-center justify-center pt-16 relative">
         <div class="text-center px-4 z-10">
-            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 tracking-tight neon-text">
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold text-cyber-heading mb-6 tracking-tight neon-text">
                 Koło Naukowe 0xSEC
             </h1>
             <div class="h-10 sm:h-12 mb-8">
-                <p class="text-lg md:text-2xl text-cyber-green typing-container inline-block">
+                <p class="text-base sm:text-lg md:text-2xl text-cyber-copy typing-container inline-block">
                     $ Odkryj z nami świat security.
                 </p>
             </div>
-            <a href="#about" class="inline-block px-8 py-3 mt-4 border border-cyber-green text-cyber-green text-lg font-semibold transition-all duration-300 neon-border rounded-sm">
+            <a href="#about" class="inline-block px-8 py-3 mt-4 border border-cyber-accent text-cyber-accent text-lg font-semibold transition-all duration-300 neon-border rounded-sm">
                 Dowiedz się więcej _
             </a>
         </div>
         <!-- Decorative background elements -->
-        <div class="absolute top-1/4 left-10 w-32 h-32 bg-cyber-green/10 rounded-full blur-3xl"></div>
-        <div class="absolute bottom-1/4 right-10 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/4 left-10 w-32 h-32 bg-cyber-accent/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 right-10 w-48 h-48 bg-cyber-accent/5 rounded-full blur-3xl"></div>
     </header>
 
     <!-- About Section -->
-    <section id="about" class="py-24 bg-cyber-dark relative border-t border-cyber-darkgreen/30">
+    <section id="about" class="py-24 bg-cyber-dark relative border-t border-cyber-edge/30">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-            <h2 class="text-3xl md:text-4xl font-bold mb-10 text-white"><span class="text-cyber-green">#</span> O nas</h2>
-            <div class="border-l-4 border-cyber-green pl-6 text-left bg-cyber-black/50 p-6 rounded-r-lg shadow-lg">
-                <p class="text-lg md:text-xl text-gray-300 leading-relaxed">
-                    Koło Naukowe <span class="text-cyber-green font-semibold">0xSEC</span> tworzą studenci UMG zainteresowani pracą naukową i badawczą w zakresie cyberbezpieczeństwa. Naszym celem jest zgłębianie tajników IT security, wymiana wiedzy oraz budowanie świadomości na temat współczesnych zagrożeń w świecie cyfrowym.
+            <h2 class="text-3xl md:text-4xl font-bold mb-10 text-cyber-heading"><span class="text-cyber-accent">#</span> O nas</h2>
+            <div class="border-l-4 border-cyber-accent pl-6 text-left bg-cyber-black/50 p-6 rounded-r-lg shadow-lg">
+                <p class="text-lg md:text-xl text-cyber-copy leading-relaxed">
+                    Koło Naukowe <span class="text-cyber-accent font-semibold">0xSEC</span> tworzą studenci UMG zainteresowani pracą naukową i badawczą w zakresie cyberbezpieczeństwa. Naszym celem jest zgłębianie tajników IT security, wymiana wiedzy oraz budowanie świadomości na temat współczesnych zagrożeń w świecie cyfrowym.
                 </p>
             </div>
         </div>
@@ -168,82 +172,82 @@
     <!-- Areas Section -->
     <section id="areas" class="py-24 relative">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center text-white"><span class="text-cyber-green">#</span> Obszary działania</h2>
+            <h2 class="text-3xl md:text-4xl font-bold mb-16 text-center text-cyber-heading"><span class="text-cyber-accent">#</span> Obszary działania</h2>
             
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
                 <!-- Card 1 -->
-                <div class="bg-cyber-dark border border-cyber-darkgreen p-6 rounded-md group hover:border-cyber-green transition-colors duration-300 neon-border">
-                    <div class="text-cyber-green mb-4">
+                <div class="bg-cyber-dark border border-cyber-edge p-6 rounded-md group hover:border-cyber-accent transition-colors duration-300 neon-border lg:col-span-2">
+                    <div class="text-cyber-accent mb-4">
                         <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyber-green transition-colors">Bezpieczeństwo sieciowe</h3>
-                    <p class="text-sm text-gray-400">Analiza protokołów, zabezpieczanie infrastruktury, wykrywanie intruzów i zapobieganie atakom na poziomie sieci.</p>
+                    <h3 class="text-xl font-bold text-cyber-heading mb-2 group-hover:text-cyber-accent transition-colors">Bezpieczeństwo sieciowe</h3>
+                    <p class="text-sm text-cyber-muted">Analiza protokołów, zabezpieczanie infrastruktury, wykrywanie intruzów i zapobieganie atakom na poziomie sieci.</p>
                 </div>
 
                 <!-- Card 2 -->
-                <div class="bg-cyber-dark border border-cyber-darkgreen p-6 rounded-md group hover:border-cyber-green transition-colors duration-300 neon-border">
-                    <div class="text-cyber-green mb-4">
+                <div class="bg-cyber-dark border border-cyber-edge p-6 rounded-md group hover:border-cyber-accent transition-colors duration-300 neon-border lg:col-span-2">
+                    <div class="text-cyber-accent mb-4">
                         <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyber-green transition-colors">Bezpieczeństwo danych i aplikacji</h3>
-                    <p class="text-sm text-gray-400">Ochrona informacji, bezpieczne kodowanie (SecDevOps) oraz badanie podatności w aplikacjach webowych i mobilnych.</p>
+                    <h3 class="text-xl font-bold text-cyber-heading mb-2 group-hover:text-cyber-accent transition-colors">Bezpieczeństwo danych i aplikacji</h3>
+                    <p class="text-sm text-cyber-muted">Ochrona informacji, bezpieczne kodowanie (SecDevOps) oraz badanie podatności w aplikacjach webowych i mobilnych.</p>
                 </div>
 
                 <!-- Card 3 -->
-                <div class="bg-cyber-dark border border-cyber-darkgreen p-6 rounded-md group hover:border-cyber-green transition-colors duration-300 neon-border">
-                    <div class="text-cyber-green mb-4">
+                <div class="bg-cyber-dark border border-cyber-edge p-6 rounded-md group hover:border-cyber-accent transition-colors duration-300 neon-border lg:col-span-2">
+                    <div class="text-cyber-accent mb-4">
                         <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyber-green transition-colors">Analiza zagrożeń</h3>
-                    <p class="text-sm text-gray-400">Threat Intelligence, analiza złośliwego oprogramowania (malware) i reagowanie na incydenty komputerowe.</p>
+                    <h3 class="text-xl font-bold text-cyber-heading mb-2 group-hover:text-cyber-accent transition-colors">Analiza zagrożeń</h3>
+                    <p class="text-sm text-cyber-muted">Threat Intelligence, analiza złośliwego oprogramowania (malware) i reagowanie na incydenty komputerowe.</p>
                 </div>
 
                 <!-- Card 4 -->
-                <div class="bg-cyber-dark border border-cyber-darkgreen p-6 rounded-md group hover:border-cyber-green transition-colors duration-300 neon-border lg:col-start-2">
-                    <div class="text-cyber-green mb-4">
+                <div class="bg-cyber-dark border border-cyber-edge p-6 rounded-md group hover:border-cyber-accent transition-colors duration-300 neon-border lg:col-span-2 lg:col-start-2">
+                    <div class="text-cyber-accent mb-4">
                         <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyber-green transition-colors">Kryptografia</h3>
-                    <p class="text-sm text-gray-400">Algorytmy szyfrujące, podpisy cyfrowe, analiza matematycznych podstaw bezpieczeństwa systemów komputerowych.</p>
+                    <h3 class="text-xl font-bold text-cyber-heading mb-2 group-hover:text-cyber-accent transition-colors">Kryptografia</h3>
+                    <p class="text-sm text-cyber-muted">Algorytmy szyfrujące, podpisy cyfrowe, analiza matematycznych podstaw bezpieczeństwa systemów komputerowych.</p>
                 </div>
 
                 <!-- Card 5 -->
-                <div class="bg-cyber-dark border border-cyber-darkgreen p-6 rounded-md group hover:border-cyber-green transition-colors duration-300 neon-border lg:col-start-3">
-                    <div class="text-cyber-green mb-4">
+                <div class="bg-cyber-dark border border-cyber-edge p-6 rounded-md group hover:border-cyber-accent transition-colors duration-300 neon-border md:col-span-2 lg:col-span-2 lg:col-start-4">
+                    <div class="text-cyber-accent mb-4">
                         <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-cyber-green transition-colors">Testy penetracyjne</h3>
-                    <p class="text-sm text-gray-400">Kontrolowane ataki na systemy teleinformatyczne, ocena bezpieczeństwa w praktyce (Red Teaming, CTF).</p>
+                    <h3 class="text-xl font-bold text-cyber-heading mb-2 group-hover:text-cyber-accent transition-colors">Testy penetracyjne</h3>
+                    <p class="text-sm text-cyber-muted">Kontrolowane ataki na systemy teleinformatyczne, ocena bezpieczeństwa w praktyce (Red Teaming, CTF).</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Footer / Contact -->
-    <footer id="contact" class="bg-cyber-dark border-t border-cyber-darkgreen/50 pt-16 pb-8">
+    <footer id="contact" class="bg-cyber-dark border-t border-cyber-edge/50 pt-16 pb-8">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             
             <div class="mb-10">
-                <h2 class="text-2xl md:text-3xl font-bold text-white mb-4">Masz pytania? Chcesz do nas dołączyć?</h2>
-                <p class="text-cyber-green text-xl font-semibold mb-6">Skontaktuj się z nami!</p>
+                <h2 class="text-2xl md:text-3xl font-bold text-cyber-heading mb-4">Masz pytania? Chcesz do nas dołączyć?</h2>
+                <p class="text-cyber-accent text-xl font-semibold mb-6">Skontaktuj się z nami!</p>
                 
                 <div class="inline-block text-left bg-cyber-black p-6 border border-cyber-gray rounded-md">
                     <div class="flex items-center mb-3">
-                        <svg class="w-5 h-5 text-gray-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                        <a href="mailto:cipher@agh.edu.pl" class="text-gray-300 hover:text-cyber-green transition-colors">0xSEC@wi.umg.edu.pl</a>
+                        <svg class="w-5 h-5 text-cyber-muted mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <a href="mailto:0xSEC@wi.umg.edu.pl" class="text-cyber-copy hover:text-cyber-accent transition-colors">0xSEC@wi.umg.edu.pl</a>
                     </div>
                     <div class="flex items-start">
-                        <svg class="w-5 h-5 text-gray-400 mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                        <span class="text-gray-300">Wydział Informatyki,<br>Uniwersytet Morski, Gdynia</span>
+                        <svg class="w-5 h-5 text-cyber-muted mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        <span class="text-cyber-copy">Wydział Informatyki,<br>Uniwersytet Morski w Gdyni</span>
                     </div>
                 </div>
             </div>
 
             <div class="border-t border-cyber-gray pt-6 mt-10">
-                <p class="text-gray-500 text-sm">
-                    root@agh:~# echo "© 2026 Koło Naukowe 0xSEC. Wszelkie prawa zastrzeżone."
+                <p class="text-cyber-muted text-sm">
+                    root@umg:~# echo "© 2026 Koło Naukowe 0xSEC. Wszelkie prawa zastrzeżone."
                 </p>
-                <p class="text-cyber-green text-sm mt-2">
+                <p class="text-cyber-accent text-sm mt-2">
                     © 2026 Koło Naukowe 0xSEC.
                 </p>
             </div>
